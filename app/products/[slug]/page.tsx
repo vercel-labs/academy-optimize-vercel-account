@@ -26,6 +26,8 @@ export default async function ProductPage({
             src={product.heroImage}
             alt={`${product.name} ${product.colorway}`}
             fill
+            quality={75}
+            sizes="(max-width: 768px) 100vw, 50vw"
             className="object-cover"
             priority
           />

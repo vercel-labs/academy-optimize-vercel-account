@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -41,6 +43,14 @@ export default function RootLayout({
             <span>An independent footwear label.</span>
           </div>
         </footer>
+
+        <Analytics
+          beforeSend={(event) => {
+            if (event.url.includes("/admin")) return null;
+            return event;
+          }}
+        />
+        <SpeedInsights sampleRate={0.25} />
       </body>
     </html>
   );

@@ -1,14 +1,19 @@
 import Link from "next/link";
+import { unstable_cacheTag as cacheTag } from "next/cache";
 import { drops } from "@/app/data/drops";
 import { getProductBySlug } from "@/app/data/products";
 
-export const revalidate = 60;
-
-export default function DropsPage() {
-  const sortedDrops = [...drops].sort(
+async function getDrops() {
+  "use cache";
+  cacheTag("drops");
+  return [...drops].sort(
     (a, b) =>
       new Date(a.releaseDate).getTime() - new Date(b.releaseDate).getTime()
   );
+}
+
+export default async function DropsPage() {
+  const sortedDrops = await getDrops();
 
   return (
     <div className="max-w-6xl mx-auto px-6 py-16">

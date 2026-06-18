@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidateTag } from "next/cache";
 
 export async function POST(request: Request) {
   const secret = request.headers.get("x-webhook-secret");
@@ -23,7 +23,7 @@ export async function POST(request: Request) {
     );
   }
 
-  revalidatePath("/drops");
+  revalidateTag("drops");
 
   return NextResponse.json({
     revalidated: true,
